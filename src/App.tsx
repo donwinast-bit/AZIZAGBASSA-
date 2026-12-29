@@ -23,7 +23,7 @@ import {
   VoiceNote,
 } from './types';
 import { DEFAULT_GROUP_SETTINGS, REFERENCE_TIPS } from './lib/defaultTips';
-import { HERO_IMAGE, TIP_IMAGES } from './lib/images';
+import { APP_LOGO, HERO_IMAGE, TIP_IMAGES } from './lib/images';
 import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
@@ -301,14 +301,19 @@ export default function App() {
   return (
     <div id="accueil" className="min-h-screen bg-[#FBF9F5] text-[#1B1917] flex flex-col">
       {/* Top Bar — Strict 3-Zone Contract */}
-      <header className="sticky top-0 z-30 bg-[#FBF9F5]/95 backdrop-blur-sm border-b border-[#E2DBD0]">
+      <header className="sticky top-0 z-30 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#E2DBD0]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
+          {/* Zone 1: Single brand link with emblem + wordmark */}
           <a
             href="#accueil"
-            className="font-serif text-xl sm:text-2xl font-semibold tracking-[0.06em] text-[#1B1917] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-serif text-xl sm:text-2xl font-semibold tracking-[0.06em] text-[#1B1917] hover:text-[#8F0C12] transition-colors whitespace-nowrap shrink-0"
           >
-            {settings.groupName || 'AZIZAGBASSA'}
+            <img
+              src={APP_LOGO}
+              alt="Logo AZIZAGBASSA"
+              className="w-9 h-9 rounded-lg object-cover ring-1 ring-[#C99A3B]/60 shadow-sm shrink-0"
+            />
+            <span>{settings.groupName || 'AZIZAGBASSA'}</span>
           </a>
 
           {/* Zone 2: 4 concise single-line nav links */}
@@ -318,26 +323,26 @@ export default function App() {
           >
             <a
               href="#astuces"
-              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#8F0C12] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Astuces
             </a>
             <a
               href="#vocaux"
-              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#8F0C12] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Vocaux
             </a>
             <a
               href="#contacts"
-              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#8F0C12] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Contacts
             </a>
             <button
               type="button"
               onClick={() => openAdmin('link')}
-              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#8F0C12] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {canEdit ? 'Gérer' : 'Administration'}
             </button>
@@ -350,14 +355,14 @@ export default function App() {
                 href={settings.groupLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-[#164232] text-white text-xs sm:text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-md bg-[#8F0C12] text-white text-xs sm:text-sm font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap shrink-0"
               >
                 Rejoindre
               </a>
             ) : (
               <a
                 href="#groupe"
-                className="px-4 py-2 bg-[#164232] text-white text-xs sm:text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-md bg-[#8F0C12] text-white text-xs sm:text-sm font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap shrink-0"
               >
                 Rejoindre
               </a>
@@ -368,29 +373,42 @@ export default function App() {
 
       <main className="flex-1">
         {/* Institutional Hero Split */}
-        <section className="border-b border-[#E2DBD0]">
+        <section className="bg-gradient-to-b from-[#F8F1E7] via-[#FBF8F3] to-[#FBF9F5] border-b border-[#E2DBD0]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-                <p className="text-xs uppercase tracking-[0.2em] text-[#7C5826]">
-                  Cercle de sagesse · Tradition &amp; transmission
-                </p>
-                <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-[0.01em] leading-[1.05] text-[#1B1917]">
+                <div className="flex items-center gap-4">
+                  <img
+                    src={APP_LOGO}
+                    alt="Emblème AZIZAGBASSA"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover ring-1 ring-[#C99A3B]/70 shadow-[0_12px_28px_-10px_rgba(143,12,18,0.42)] shrink-0"
+                  />
+                  <div className="space-y-1">
+                    <p className="text-xs uppercase tracking-[0.2em] text-[#8F0C12] font-medium">
+                      Cercle de sagesse
+                    </p>
+                    <p className="font-serif italic text-sm text-[#7C5826]">
+                      Tradition, écoute &amp; transmission
+                    </p>
+                  </div>
+                </div>
+                <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-[0.01em] leading-[1.04] text-[#1B1917]">
                   {settings.groupName || 'AZIZAGBASSA'}
                 </h1>
-                <p className="font-serif italic text-xl sm:text-2xl text-[#164232] leading-snug max-w-xl">
+                <div className="w-16 h-0.5 bg-[#C99A3B]" aria-hidden="true" />
+                <p className="font-serif italic text-xl sm:text-2xl text-[#8F0C12] leading-snug max-w-xl">
                   {settings.tagline}
                 </p>
-                <p className="text-[15px] sm:text-base leading-[1.75] text-[#5C564E] max-w-xl">
+                <p className="text-[15px] sm:text-base leading-[1.78] text-[#5C564E] max-w-xl">
                   {settings.description}
                 </p>
-                <div className="flex flex-wrap items-center gap-5 pt-2">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5 pt-2">
                   {hasValidGroupLink ? (
                     <a
                       href={settings.groupLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] shadow-[0_8px_20px_-8px_rgba(143,12,18,0.55)] transition-all duration-200 whitespace-nowrap shrink-0"
                     >
                       <span>{settings.groupLinkLabel || 'Rejoindre le groupe'}</span>
                       <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -398,7 +416,7 @@ export default function App() {
                   ) : (
                     <a
                       href="#contacts"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] shadow-[0_8px_20px_-8px_rgba(143,12,18,0.55)] transition-all duration-200 whitespace-nowrap shrink-0"
                     >
                       <span>Voir les contacts du groupe</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -406,7 +424,7 @@ export default function App() {
                   )}
                   <a
                     href="#astuces"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B1917] underline underline-offset-4 decoration-[#D6CEBE] hover:decoration-[#164232] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B1917] underline underline-offset-4 decoration-[#C99A3B] hover:text-[#8F0C12] hover:decoration-[#8F0C12] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Explorer les astuces</span>
                   </a>
@@ -415,16 +433,16 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-6 flex flex-col">
-                <div className="flex-1 min-h-[280px] lg:min-h-[420px] border border-[#E2DBD0] overflow-hidden bg-[#F1EDE4]">
+                <div className="flex-1 min-h-[280px] lg:min-h-[430px] rounded-2xl border border-[#D6C296]/70 shadow-[0_20px_48px_-24px_rgba(107,8,13,0.28)] overflow-hidden bg-[#F1EDE4]">
                   <EditorialImage
                     src={HERO_IMAGE}
-                    alt="Autel épuré d’AZIZAGBASSA avec encensoir en laiton, rameaux d’olivier et lumière matinale"
+                    alt="Table sacrée d’AZIZAGBASSA drapée de lin rouge profond avec encensoir en laiton, épis dorés et résine d’ambre"
                     className="w-full h-full lg:h-full"
                     fallbackTitle="AZIZAGBASSA"
                   />
                 </div>
-                <p className="mt-2.5 font-serif italic text-xs text-[#5C564E]">
-                  Fig. 1 — Recueillement matinal, rameaux de laurier et encens naturel.
+                <p className="mt-3 font-serif italic text-xs text-[#5C564E] text-center lg:text-right">
+                  Fig. 1 — Encensoir en laiton, lin rouge et résine d’ambre à la lumière du matin.
                 </p>
               </div>
             </div>
@@ -434,38 +452,46 @@ export default function App() {
         {/* Operational Utility Ribbon — Full Width directly beneath Hero */}
         <section
           aria-label="Accès rapide aux contacts et au lien du groupe"
-          className="bg-white border-b border-[#E2DBD0]"
+          className="bg-white border-b border-[#E2DBD0] shadow-[0_8px_24px_-20px_rgba(107,8,13,0.18)]"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2DBD0]">
               {/* Primary Phone */}
               <div className="py-5 md:pr-8 flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs text-[#7C5826] mb-1">
-                    {primaryContact ? primaryContact.label : 'Numéro principal'}
-                  </p>
-                  {primaryContact ? (
-                    <a
-                      href={toTelHref(primaryContact.phoneNumber)}
-                      className="font-medium text-base text-[#1B1917] hover:text-[#164232] tabular-nums whitespace-nowrap block truncate"
-                    >
-                      {primaryContact.phoneNumber}
-                    </a>
-                  ) : (
-                    <p className="text-sm text-[#5C564E]">
-                      À renseigner par l’administration
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    className="w-10 h-10 rounded-full bg-[#FAF0F0] text-[#8F0C12] flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#7C5826] mb-0.5">
+                      {primaryContact ? primaryContact.label : 'Numéro principal'}
                     </p>
-                  )}
+                    {primaryContact ? (
+                      <a
+                        href={toTelHref(primaryContact.phoneNumber)}
+                        className="font-medium text-base text-[#1B1917] hover:text-[#8F0C12] tabular-nums whitespace-nowrap block truncate transition-colors"
+                      >
+                        {primaryContact.phoneNumber}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-[#5C564E]">
+                        À renseigner par l’administration
+                      </p>
+                    )}
+                  </div>
                 </div>
                 {primaryContact && (
                   <button
                     type="button"
                     onClick={() => handleCopy(primaryContact.phoneNumber, 'util-c1')}
                     aria-label="Copier le numéro principal"
-                    className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors shrink-0 cursor-pointer"
+                    className="p-2 rounded-md text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#FAF0F0] transition-colors shrink-0 cursor-pointer"
                   >
                     {copiedKey === 'util-c1' ? (
-                      <Check className="w-4 h-4 text-[#164232]" />
+                      <Check className="w-4 h-4 text-[#8F0C12]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -475,38 +501,46 @@ export default function App() {
 
               {/* Secondary Phone */}
               <div className="py-5 md:px-8 flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs text-[#7C5826] mb-1">
-                    {secondaryContact ? secondaryContact.label : 'Contact secondaire'}
-                  </p>
-                  {secondaryContact ? (
-                    <a
-                      href={
-                        secondaryContact.isWhatsapp
-                          ? toWhatsappHref(secondaryContact.phoneNumber)
-                          : toTelHref(secondaryContact.phoneNumber)
-                      }
-                      target={secondaryContact.isWhatsapp ? '_blank' : undefined}
-                      rel={secondaryContact.isWhatsapp ? 'noopener noreferrer' : undefined}
-                      className="font-medium text-base text-[#1B1917] hover:text-[#164232] tabular-nums whitespace-nowrap block truncate"
-                    >
-                      {secondaryContact.phoneNumber}
-                    </a>
-                  ) : (
-                    <p className="text-sm text-[#5C564E]">
-                      Disponible dès l’ajout dans le groupe
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    className="w-10 h-10 rounded-full bg-[#FAF0F0] text-[#8F0C12] flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#7C5826] mb-0.5">
+                      {secondaryContact ? secondaryContact.label : 'Contact secondaire'}
                     </p>
-                  )}
+                    {secondaryContact ? (
+                      <a
+                        href={
+                          secondaryContact.isWhatsapp
+                            ? toWhatsappHref(secondaryContact.phoneNumber)
+                            : toTelHref(secondaryContact.phoneNumber)
+                        }
+                        target={secondaryContact.isWhatsapp ? '_blank' : undefined}
+                        rel={secondaryContact.isWhatsapp ? 'noopener noreferrer' : undefined}
+                        className="font-medium text-base text-[#1B1917] hover:text-[#8F0C12] tabular-nums whitespace-nowrap block truncate transition-colors"
+                      >
+                        {secondaryContact.phoneNumber}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-[#5C564E]">
+                        Disponible dès l’ajout dans le groupe
+                      </p>
+                    )}
+                  </div>
                 </div>
                 {secondaryContact && (
                   <button
                     type="button"
                     onClick={() => handleCopy(secondaryContact.phoneNumber, 'util-c2')}
                     aria-label="Copier le numéro secondaire"
-                    className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors shrink-0 cursor-pointer"
+                    className="p-2 rounded-md text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#FAF0F0] transition-colors shrink-0 cursor-pointer"
                   >
                     {copiedKey === 'util-c2' ? (
-                      <Check className="w-4 h-4 text-[#164232]" />
+                      <Check className="w-4 h-4 text-[#8F0C12]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -516,25 +550,32 @@ export default function App() {
 
               {/* Group Link */}
               <div className="py-5 md:pl-8 flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs text-[#7C5826] mb-1">
-                    {settings.platformName || 'Lien du groupe'}
-                  </p>
-                  {hasValidGroupLink ? (
-                    <a
-                      href={settings.groupLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-sm text-[#164232] hover:underline underline-offset-4 truncate max-w-full"
-                    >
-                      <span className="truncate">
-                        {settings.groupLinkLabel || 'Ouvrir le lien du groupe'}
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                    </a>
-                  ) : (
-                    <p className="text-sm text-[#5C564E]">Lien en attente de publication</p>
-                  )}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span
+                    className="w-10 h-10 rounded-full bg-[#FAF5EB] text-[#7C5826] flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#7C5826] mb-0.5">
+                      {settings.platformName || 'Lien du groupe'}
+                    </p>
+                    {hasValidGroupLink ? (
+                      <a
+                        href={settings.groupLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-medium text-sm text-[#8F0C12] hover:underline underline-offset-4 truncate max-w-full"
+                      >
+                        <span className="truncate">
+                          {settings.groupLinkLabel || 'Ouvrir le lien du groupe'}
+                        </span>
+                      </a>
+                    ) : (
+                      <p className="text-sm text-[#5C564E]">Lien en attente de publication</p>
+                    )}
+                  </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   {hasValidGroupLink && (
@@ -542,10 +583,10 @@ export default function App() {
                       type="button"
                       onClick={() => handleCopy(settings.groupLink, 'util-link')}
                       aria-label="Copier le lien du groupe"
-                      className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
+                      className="p-2 rounded-md text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#FAF0F0] transition-colors cursor-pointer"
                     >
                       {copiedKey === 'util-link' ? (
-                        <Check className="w-4 h-4 text-[#164232]" />
+                        <Check className="w-4 h-4 text-[#8F0C12]" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -556,7 +597,7 @@ export default function App() {
                       type="button"
                       onClick={() => openAdmin('link')}
                       aria-label="Modifier le lien du groupe"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#164232] border border-[#D6CEBE] hover:bg-[#F1EDE4] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium text-[#8F0C12] border border-[#D6C296] hover:bg-[#FAF5EB] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Modifier</span>
@@ -567,6 +608,31 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Quick mobile navigation row (non-sticky for clean phone experience) */}
+        <nav
+          aria-label="Accès rapide mobile"
+          className="md:hidden border-b border-[#E2DBD0] bg-[#FAF5EE]/70"
+        >
+          <div className="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-2 text-xs font-medium text-[#5C564E]">
+            <a href="#astuces" className="py-1 px-2 text-[#1B1917] hover:text-[#8F0C12] whitespace-nowrap">
+              Astuces
+            </a>
+            <a href="#vocaux" className="py-1 px-2 text-[#1B1917] hover:text-[#8F0C12] whitespace-nowrap">
+              Vocaux
+            </a>
+            <a href="#contacts" className="py-1 px-2 text-[#1B1917] hover:text-[#8F0C12] whitespace-nowrap">
+              Contacts
+            </a>
+            <button
+              type="button"
+              onClick={() => openAdmin('link')}
+              className="py-1 px-2 text-[#8F0C12] whitespace-nowrap cursor-pointer"
+            >
+              {canEdit ? 'Gérer' : 'Admin'}
+            </button>
+          </div>
+        </nav>
 
         {/* Section: Astuces Spirituelles de Tous les Temps */}
         <section id="astuces" className="py-16 sm:py-24 border-b border-[#E2DBD0]">
@@ -600,14 +666,14 @@ export default function App() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Rechercher une astuce..."
                     aria-label="Rechercher une astuce spirituelle"
-                    className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#164232]"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#8F0C12] transition-colors"
                   />
                 </div>
                 {canEdit && (
                   <button
                     type="button"
                     onClick={() => openAdmin('tips')}
-                    className="px-4 py-2.5 bg-[#164232] text-white text-xs sm:text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2.5 rounded-md bg-[#8F0C12] text-white text-xs sm:text-sm font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Gérer les astuces
                   </button>
@@ -619,17 +685,17 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Filtrer les astuces par thème"
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex flex-wrap items-center gap-2"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeCategory === 'all'}
                 onClick={() => setActiveCategory('all')}
-                className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCategory === 'all'
-                    ? 'bg-[#164232] text-white'
-                    : 'bg-[#F1EDE4] text-[#5C564E] hover:text-[#1B1917]'
+                    ? 'bg-[#8F0C12] text-white shadow-sm'
+                    : 'bg-[#F1EDE4] text-[#5C564E] hover:text-[#1B1917] hover:bg-[#E7E0D3]'
                 }`}
               >
                 Toutes ({visibleTips.length})
@@ -641,10 +707,10 @@ export default function App() {
                   role="tab"
                   aria-selected={activeCategory === cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeCategory === cat
-                      ? 'bg-[#164232] text-white'
-                      : 'bg-[#F1EDE4] text-[#5C564E] hover:text-[#1B1917]'
+                      ? 'bg-[#8F0C12] text-white shadow-sm'
+                      : 'bg-[#F1EDE4] text-[#5C564E] hover:text-[#1B1917] hover:bg-[#E7E0D3]'
                   }`}
                 >
                   {CATEGORY_LABELS[cat]}
@@ -678,20 +744,20 @@ export default function App() {
             {leadTip && (
               <article
                 onClick={() => setSelectedTip(leadTip)}
-                className="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch bg-white border border-[#E2DBD0] p-6 sm:p-8"
+                className="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch bg-white rounded-2xl border border-[#E2DBD0] shadow-[0_14px_36px_-22px_rgba(107,8,13,0.22)] hover:-translate-y-0.5 transition-all duration-200 p-6 sm:p-8"
               >
-                <div className="lg:col-span-7 overflow-hidden bg-[#F1EDE4] aspect-[16/10] lg:aspect-auto lg:min-h-[340px]">
+                <div className="lg:col-span-7 rounded-xl overflow-hidden bg-[#F1EDE4] aspect-[16/10] lg:aspect-auto lg:min-h-[340px]">
                   <EditorialImage
                     src={leadTip.imageKey !== 'none' ? TIP_IMAGES[leadTip.imageKey] : undefined}
                     alt={leadTip.title}
-                    className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
                     fallbackTitle={leadTip.title}
                   />
                 </div>
                 <div className="lg:col-span-5 flex flex-col justify-between gap-6 py-1">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
-                      <span className="text-[#164232] font-medium">
+                      <span className="text-[#8F0C12] font-medium">
                         {CATEGORY_LABELS[leadTip.category]}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -699,15 +765,15 @@ export default function App() {
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{leadTip.readMinutes} min</span>
                     </div>
-                    <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1B1917] leading-tight group-hover:text-[#164232] transition-colors">
+                    <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1B1917] leading-tight group-hover:text-[#8F0C12] transition-colors">
                       {leadTip.title}
                     </h3>
-                    <p className="drop-cap text-[15px] leading-[1.75] text-[#5C564E]">
+                    <p className="drop-cap text-[15px] leading-[1.78] text-[#5C564E]">
                       {leadTip.excerpt}
                     </p>
                   </div>
                   <div className="flex items-center justify-between pt-4 border-t border-[#E2DBD0]">
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[#164232]">
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[#8F0C12]">
                       <span>Lire l’astuce complète</span>
                       <ArrowRight
                         className="w-4 h-4 transition-transform group-hover:translate-x-1"
@@ -727,20 +793,20 @@ export default function App() {
                   <article
                     key={tip.id}
                     onClick={() => setSelectedTip(tip)}
-                    className="group cursor-pointer flex flex-col bg-white border border-[#E2DBD0] overflow-hidden"
+                    className="group cursor-pointer flex flex-col bg-white rounded-2xl border border-[#E2DBD0] shadow-[0_10px_28px_-20px_rgba(107,8,13,0.18)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden"
                   >
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#F1EDE4] border-b border-[#E2DBD0]">
                       <EditorialImage
                         src={tip.imageKey !== 'none' ? TIP_IMAGES[tip.imageKey] : undefined}
                         alt={tip.title}
-                        className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
                         fallbackTitle={tip.title}
                       />
                     </div>
                     <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
                       <div className="space-y-3">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
-                          <span className="text-[#164232] font-medium">
+                          <span className="text-[#8F0C12] font-medium">
                             {CATEGORY_LABELS[tip.category]}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -748,12 +814,12 @@ export default function App() {
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{tip.readMinutes} min</span>
                         </div>
-                        <h3 className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#1B1917] leading-snug group-hover:text-[#164232] transition-colors">
+                        <h3 className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#1B1917] leading-snug group-hover:text-[#8F0C12] transition-colors">
                           {tip.title}
                         </h3>
                         <p className="text-sm leading-relaxed text-[#5C564E]">{tip.excerpt}</p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#164232]">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8F0C12]">
                         <span>Consulter</span>
                         <ArrowRight
                           className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
@@ -789,7 +855,7 @@ export default function App() {
                           </span>
                           <div className="space-y-1.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
-                              <span className="text-[#164232] font-medium">
+                              <span className="text-[#8F0C12] font-medium">
                                 {CATEGORY_LABELS[tip.category]}
                               </span>
                               <span aria-hidden="true">·</span>
@@ -797,7 +863,7 @@ export default function App() {
                               <span aria-hidden="true">·</span>
                               <span className="tabular-nums">{tip.readMinutes} min</span>
                             </div>
-                            <h3 className="font-serif text-2xl font-semibold text-[#1B1917] leading-snug group-hover:text-[#164232] transition-colors">
+                            <h3 className="font-serif text-2xl font-semibold text-[#1B1917] leading-snug group-hover:text-[#8F0C12] transition-colors">
                               {tip.title}
                             </h3>
                             <p className="text-sm text-[#5C564E] max-w-2xl leading-relaxed">
@@ -805,7 +871,7 @@ export default function App() {
                             </p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#164232] shrink-0 self-start sm:self-center">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8F0C12] shrink-0 self-start sm:self-center">
                           <span>Lire</span>
                           <ArrowRight
                             className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
@@ -818,6 +884,20 @@ export default function App() {
                 </div>
               </div>
             )}
+          </div>
+        </section>
+
+        {/* Serene Editorial Pull Quote */}
+        <section aria-label="Parole de sagesse" className="bg-[#F8F1E7]/70 border-b border-[#E2DBD0] py-14 sm:py-16">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-5">
+            <div className="ornament-rule w-32 mx-auto" aria-hidden="true" />
+            <blockquote className="font-serif italic text-2xl sm:text-3xl text-[#6B080D] leading-snug">
+              « Ce qui est transmis avec humilité et droiture porte des fruits qui traversent le temps. »
+            </blockquote>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#7C5826]">
+              Esprit du cercle · {settings.groupName || 'AZIZAGBASSA'}
+            </p>
+            <div className="ornament-rule w-32 mx-auto" aria-hidden="true" />
           </div>
         </section>
 
@@ -847,7 +927,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openAdmin('contacts')}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#164232] underline underline-offset-4 hover:text-[#0F2E23] whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8F0C12] underline underline-offset-4 hover:text-[#6B080D] whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Gérer</span>
@@ -856,7 +936,7 @@ export default function App() {
                 </div>
 
                 {publishedContacts.length === 0 ? (
-                  <div className="bg-white border border-[#E2DBD0] p-8 space-y-3">
+                  <div className="bg-white rounded-xl border border-[#E2DBD0] shadow-[0_10px_28px_-20px_rgba(107,8,13,0.16)] p-8 space-y-3">
                     <p className="font-serif text-xl text-[#1B1917]">
                       Aucun numéro publié pour l’instant
                     </p>
@@ -868,20 +948,20 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => openAdmin('contacts')}
-                        className="mt-2 px-4 py-2 bg-[#164232] text-white text-xs font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+                        className="mt-2 px-4 py-2 rounded-md bg-[#8F0C12] text-white text-xs font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
                       >
                         Ajouter un numéro
                       </button>
                     )}
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#E2DBD0] border border-[#E2DBD0] bg-white">
+                  <div className="divide-y divide-[#E2DBD0] rounded-xl overflow-hidden border border-[#E2DBD0] shadow-[0_12px_32px_-20px_rgba(107,8,13,0.18)] bg-white">
                     {publishedContacts.map((contact) => (
                       <div key={contact.id} className="p-6 space-y-4">
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
-                              <span className="text-[#164232] font-medium">{contact.label}</span>
+                              <span className="text-[#8F0C12] font-medium">{contact.label}</span>
                               {contact.isPrimary && (
                                 <>
                                   <span aria-hidden="true">·</span>
@@ -905,11 +985,11 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleCopy(contact.phoneNumber, `contact-${contact.id}`)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1B1917] border border-[#E2DBD0] hover:bg-[#F1EDE4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#1B1917] border border-[#E2DBD0] hover:bg-[#FAF0F0] hover:border-[#E5BFC1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             {copiedKey === `contact-${contact.id}` ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-[#164232]" />
+                                <Check className="w-3.5 h-3.5 text-[#8F0C12]" />
                                 <span>Copié</span>
                               </>
                             ) : (
@@ -923,7 +1003,7 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-3">
                           <a
                             href={toTelHref(contact.phoneNumber)}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-[#164232] text-white text-xs font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#8F0C12] text-white text-xs font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             <span>Appeler</span>
@@ -933,9 +1013,9 @@ export default function App() {
                               href={toWhatsappHref(contact.phoneNumber)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 border border-[#D6CEBE] bg-[#FBF9F5] text-[#1B1917] text-xs font-medium hover:bg-[#F1EDE4] transition-colors whitespace-nowrap"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#D6CEBE] bg-[#FBF9F5] text-[#1B1917] text-xs font-medium hover:bg-[#FAF5EB] transition-colors whitespace-nowrap"
                             >
-                              <MessageCircle className="w-3.5 h-3.5 text-[#164232]" />
+                              <MessageCircle className="w-3.5 h-3.5 text-[#8F0C12]" />
                               <span>Écrire sur WhatsApp</span>
                             </a>
                           )}
@@ -961,7 +1041,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openAdmin('link')}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#164232] underline underline-offset-4 hover:text-[#0F2E23] whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8F0C12] underline underline-offset-4 hover:text-[#6B080D] whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Changer le lien</span>
@@ -969,30 +1049,37 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="bg-white border border-[#E2DBD0] p-7 sm:p-8 space-y-6">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
-                      <span className="text-[#164232] font-medium">
-                        {settings.platformName || 'Lien du groupe'}
-                      </span>
-                      {lastUpdatedLabel && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span>Mis à jour le {lastUpdatedLabel}</span>
-                        </>
-                      )}
+                <div className="bg-white rounded-xl border border-[#E2DBD0] shadow-[0_12px_32px_-20px_rgba(107,8,13,0.18)] p-7 sm:p-8 space-y-6">
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={APP_LOGO}
+                      alt="Emblème AZIZAGBASSA"
+                      className="w-16 h-16 rounded-xl object-cover ring-1 ring-[#C99A3B]/60 shadow-sm shrink-0"
+                    />
+                    <div className="space-y-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
+                        <span className="text-[#8F0C12] font-medium">
+                          {settings.platformName || 'Lien du groupe'}
+                        </span>
+                        {lastUpdatedLabel && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>Mis à jour le {lastUpdatedLabel}</span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1B1917]">
+                        {settings.groupName}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#5C564E]">
+                        {settings.welcomeNote}
+                      </p>
                     </div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1B1917]">
-                      {settings.groupName}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#5C564E]">
-                      {settings.welcomeNote}
-                    </p>
                   </div>
 
                   {hasValidGroupLink ? (
                     <div className="space-y-4 pt-2">
-                      <div className="px-4 py-3 bg-[#FBF9F5] border border-[#E2DBD0] text-xs text-[#5C564E] break-all">
+                      <div className="px-4 py-3 rounded-lg bg-[#FBF9F5] border border-[#E2DBD0] text-xs text-[#5C564E] break-all">
                         {settings.groupLink}
                       </div>
                       <div className="flex flex-wrap items-center gap-3">
@@ -1000,7 +1087,7 @@ export default function App() {
                           href={settings.groupLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] shadow-[0_8px_20px_-8px_rgba(143,12,18,0.55)] transition-colors whitespace-nowrap"
                         >
                           <span>{settings.groupLinkLabel || 'Ouvrir le groupe'}</span>
                           <ExternalLink className="w-4 h-4" />
@@ -1008,11 +1095,11 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => handleCopy(settings.groupLink, 'section-link')}
-                          className="inline-flex items-center gap-2 px-4 py-3 border border-[#D6CEBE] bg-white text-sm font-medium text-[#1B1917] hover:bg-[#F1EDE4] transition-colors whitespace-nowrap cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-[#D6CEBE] bg-white text-sm font-medium text-[#1B1917] hover:bg-[#FAF5EB] transition-colors whitespace-nowrap cursor-pointer"
                         >
                           {copiedKey === 'section-link' ? (
                             <>
-                              <Check className="w-4 h-4 text-[#164232]" />
+                              <Check className="w-4 h-4 text-[#8F0C12]" />
                               <span>Lien copié</span>
                             </>
                           ) : (
@@ -1025,7 +1112,7 @@ export default function App() {
                       </div>
                     </div>
                   ) : (
-                    <div className="px-4 py-4 bg-[#FBF9F5] border border-[#E2DBD0] space-y-3">
+                    <div className="px-4 py-4 rounded-lg bg-[#FBF9F5] border border-[#E2DBD0] space-y-3">
                       <p className="text-sm text-[#5C564E]">
                         Le lien d’invitation du groupe n’est pas encore renseigné. Il apparaîtra ici
                         dès sa publication par l’administration autorisée.
@@ -1034,7 +1121,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => openAdmin('link')}
-                          className="px-4 py-2 bg-[#164232] text-white text-xs font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-md bg-[#8F0C12] text-white text-xs font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
                         >
                           Configurer le lien maintenant
                         </button>
@@ -1058,36 +1145,43 @@ export default function App() {
         </section>
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="border-t border-[#E2DBD0] bg-[#F1EDE4]/60">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <p className="font-serif text-xl font-semibold tracking-[0.06em] text-[#1B1917]">
-              {settings.groupName || 'AZIZAGBASSA'}
-            </p>
-            <p className="text-xs text-[#5C564E]">
-              © {new Date().getFullYear()} {settings.groupName || 'AZIZAGBASSA'} — Tous droits
-              réservés.
-            </p>
+      {/* Royal Crimson & Gold Footer */}
+      <footer className="border-t-2 border-[#C99A3B] bg-[#6B080D] text-[#FBF9F5]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
+            <img
+              src={APP_LOGO}
+              alt="Logo AZIZAGBASSA"
+              className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#C99A3B]/75 shadow-sm shrink-0"
+            />
+            <div className="space-y-1">
+              <p className="font-serif text-2xl font-semibold tracking-[0.06em] text-[#FBF9F5]">
+                {settings.groupName || 'AZIZAGBASSA'}
+              </p>
+              <p className="text-xs text-[#E8D5A8]">
+                © {new Date().getFullYear()} {settings.groupName || 'AZIZAGBASSA'} — Tous droits
+                réservés.
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#5C564E]">
-            <a href="#astuces" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#FBF9F5]/85">
+            <a href="#astuces" className="hover:text-[#E8D5A8] transition-colors whitespace-nowrap">
               Astuces
             </a>
-            <a href="#vocaux" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
+            <a href="#vocaux" className="hover:text-[#E8D5A8] transition-colors whitespace-nowrap">
               Vocaux
             </a>
-            <a href="#contacts" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
+            <a href="#contacts" className="hover:text-[#E8D5A8] transition-colors whitespace-nowrap">
               Contacts
             </a>
-            <a href="#groupe" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
+            <a href="#groupe" className="hover:text-[#E8D5A8] transition-colors whitespace-nowrap">
               Lien du groupe
             </a>
             <button
               type="button"
               onClick={() => openAdmin('link')}
-              className="hover:text-[#1B1917] underline underline-offset-4 transition-colors whitespace-nowrap cursor-pointer"
+              className="text-[#E8D5A8] hover:text-white underline underline-offset-4 transition-colors whitespace-nowrap cursor-pointer"
             >
               {canEdit ? 'Gérer l’espace' : 'Accès administration'}
             </button>

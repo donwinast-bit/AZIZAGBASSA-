@@ -596,7 +596,7 @@ export function AdminDrawer({
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#164232] transition-colors';
+    'w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#8F0C12] transition-colors';
   const labelClass = 'block text-xs font-medium text-[#5C564E] mb-1.5';
 
   return (
@@ -672,7 +672,7 @@ export function AdminDrawer({
                 type="button"
                 disabled={busy}
                 onClick={handleGoogleSignIn}
-                className="w-full py-3 px-5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full py-3 px-5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Connexion en cours...' : 'Se connecter avec Google'}
               </button>
@@ -722,7 +722,7 @@ export function AdminDrawer({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tab === 'link'
-                    ? 'border-[#164232] text-[#164232]'
+                    ? 'border-[#8F0C12] text-[#8F0C12]'
                     : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
                 }`}
               >
@@ -737,7 +737,7 @@ export function AdminDrawer({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tab === 'contacts'
-                    ? 'border-[#164232] text-[#164232]'
+                    ? 'border-[#8F0C12] text-[#8F0C12]'
                     : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
                 }`}
               >
@@ -752,7 +752,7 @@ export function AdminDrawer({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tab === 'tips'
-                    ? 'border-[#164232] text-[#164232]'
+                    ? 'border-[#8F0C12] text-[#8F0C12]'
                     : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
                 }`}
               >
@@ -767,7 +767,7 @@ export function AdminDrawer({
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   tab === 'voices'
-                    ? 'border-[#164232] text-[#164232]'
+                    ? 'border-[#8F0C12] text-[#8F0C12]'
                     : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
                 }`}
               >
@@ -783,7 +783,7 @@ export function AdminDrawer({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     tab === 'team'
-                      ? 'border-[#164232] text-[#164232]'
+                      ? 'border-[#8F0C12] text-[#8F0C12]'
                       : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
                   }`}
                 >
@@ -798,7 +798,7 @@ export function AdminDrawer({
               <div
                 className={`mx-6 mt-4 px-4 py-2.5 text-xs border flex items-center justify-between gap-3 ${
                   feedback.kind === 'ok'
-                    ? 'bg-[#EEF5F1] border-[#BFD4C8] text-[#164232]'
+                    ? 'bg-[#FAF5EB] border-[#D6C296] text-[#5C4118]'
                     : 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
                 }`}
               >
@@ -938,7 +938,7 @@ export function AdminDrawer({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full py-3 px-6 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+                    className="w-full py-3 px-6 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
                   >
                     {busy ? 'Enregistrement...' : 'Enregistrer les modifications'}
                   </button>
@@ -1034,7 +1034,7 @@ export function AdminDrawer({
                           type="checkbox"
                           checked={contactWhatsapp}
                           onChange={(e) => setContactWhatsapp(e.target.checked)}
-                          className="accent-[#164232]"
+                          className="accent-[#8F0C12]"
                         />
                         <span>WhatsApp disponible</span>
                       </label>
@@ -1043,7 +1043,7 @@ export function AdminDrawer({
                           type="checkbox"
                           checked={contactPrimary}
                           onChange={(e) => setContactPrimary(e.target.checked)}
-                          className="accent-[#164232]"
+                          className="accent-[#8F0C12]"
                         />
                         <span>Numéro principal</span>
                       </label>
@@ -1052,7 +1052,7 @@ export function AdminDrawer({
                           type="checkbox"
                           checked={contactPublished}
                           onChange={(e) => setContactPublished(e.target.checked)}
-                          className="accent-[#164232]"
+                          className="accent-[#8F0C12]"
                         />
                         <span>Visible publiquement</span>
                       </label>
@@ -1060,7 +1060,7 @@ export function AdminDrawer({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                       <span>{editingContactId ? 'Mettre à jour' : 'Ajouter ce numéro'}</span>
@@ -1125,7 +1125,7 @@ export function AdminDrawer({
                                     type="button"
                                     onClick={() => startEditContact(c)}
                                     aria-label={`Modifier ${c.label}`}
-                                    className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
+                                    className="p-2 text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
                                   >
                                     <Edit3 className="w-4 h-4" />
                                   </button>
@@ -1159,7 +1159,7 @@ export function AdminDrawer({
                           resetTipForm();
                           setShowTipForm(true);
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Nouvelle astuce</span>
@@ -1346,7 +1346,7 @@ export function AdminDrawer({
                             type="checkbox"
                             checked={tipFeatured}
                             onChange={(e) => setTipFeatured(e.target.checked)}
-                            className="accent-[#164232]"
+                            className="accent-[#8F0C12]"
                           />
                           <span>Mettre à la une</span>
                         </label>
@@ -1355,7 +1355,7 @@ export function AdminDrawer({
                             type="checkbox"
                             checked={tipPublished}
                             onChange={(e) => setTipPublished(e.target.checked)}
-                            className="accent-[#164232]"
+                            className="accent-[#8F0C12]"
                           />
                           <span>Publiée</span>
                         </label>
@@ -1363,7 +1363,7 @@ export function AdminDrawer({
                       <button
                         type="submit"
                         disabled={busy}
-                        className="w-full py-2.5 px-5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+                        className="w-full py-2.5 px-5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
                       >
                         {busy
                           ? 'Enregistrement...'
@@ -1426,7 +1426,7 @@ export function AdminDrawer({
                                     type="button"
                                     onClick={() => startEditTip(t)}
                                     aria-label={`Modifier ${t.title}`}
-                                    className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
+                                    className="p-2 text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
                                   >
                                     <Edit3 className="w-4 h-4" />
                                   </button>
@@ -1463,7 +1463,7 @@ export function AdminDrawer({
               {tab === 'team' && isOwner && (
                 <div className="space-y-6">
                   <div className="bg-[#F1EDE4] border border-[#E2DBD0] p-4 space-y-1">
-                    <p className="text-xs font-semibold text-[#164232]">
+                    <p className="text-xs font-semibold text-[#8F0C12]">
                       Contrôle exclusif du propriétaire
                     </p>
                     <p className="text-xs text-[#5C564E] leading-relaxed">
@@ -1530,7 +1530,7 @@ export function AdminDrawer({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
                     >
                       <UserCheck className="w-4 h-4" />
                       <span>Accorder l’accès en modification</span>
@@ -1550,7 +1550,7 @@ export function AdminDrawer({
                             {OWNER_EMAIL} · Droits complets permanents
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-[#164232] whitespace-nowrap">
+                        <span className="text-xs font-medium text-[#8F0C12] whitespace-nowrap">
                           Actif
                         </span>
                       </div>
@@ -1603,7 +1603,7 @@ export function AdminDrawer({
                                     </>
                                   ) : (
                                     <>
-                                      <UserCheck className="w-3.5 h-3.5 text-[#164232]" />
+                                      <UserCheck className="w-3.5 h-3.5 text-[#8F0C12]" />
                                       <span>Réactiver</span>
                                     </>
                                   )}

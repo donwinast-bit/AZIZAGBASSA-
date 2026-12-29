@@ -8,9 +8,11 @@
   --color-hairline: #E2DBD0;
   --color-ink: #1B1917;
   --color-muted: #5C564E;
-  --color-forest: #164232;
-  --color-forest-deep: #0F2E23;
+  --color-crimson: #8F0C12;
+  --color-crimson-deep: #6B080D;
   --color-bronze: #7C5826;
+  --color-gold: #C99A3B;
+  --color-gold-soft: #E8D5A8;
 }
 
 @layer base {
@@ -41,9 +43,14 @@
   font-family: var(--font-serif);
   font-weight: 600;
   float: left;
-  font-size: 3.6rem;
-  line-height: 0.82;
-  padding-right: 0.6rem;
-  padding-top: 0.18rem;
-  color: #164232;
+  font-size: 3.75rem;
+  line-height: 0.8;
+  padding-right: 0.65rem;
+  padding-top: 0.16rem;
+  color: #8F0C12;
+}
+
+.ornament-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 154, 59, 0.55), transparent);
 }

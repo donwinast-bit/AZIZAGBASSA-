@@ -39,8 +39,8 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
         onClick={handleClick}
         className={
           variant === 'primary'
-            ? 'inline-flex items-center gap-2 px-5 py-2.5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
-            : 'inline-flex items-center gap-1.5 text-xs font-medium text-[#164232] hover:text-[#0F2E23] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+            ? 'inline-flex items-center gap-2 px-5 py-2.5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+            : 'inline-flex items-center gap-1.5 text-xs font-medium text-[#8F0C12] hover:text-[#6B080D] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer'
         }
       >
         <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -60,13 +60,20 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#7C5826]">
-                  Installation sur téléphone
-                </p>
-                <h3 id="pwa-guide-title" className="font-serif text-2xl font-semibold text-[#1B1917]">
-                  Mettre AZIZAGBASSA sur l’écran d’accueil
-                </h3>
+              <div className="flex items-center gap-3.5 min-w-0">
+                <img
+                  src="/pwa-192x192.png"
+                  alt="Logo AZIZAGBASSA"
+                  className="w-12 h-12 rounded-lg shrink-0 border border-[#E2DBD0]"
+                />
+                <div className="space-y-0.5 min-w-0">
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#7C5826]">
+                    Installation sur téléphone
+                  </p>
+                  <h3 id="pwa-guide-title" className="font-serif text-xl sm:text-2xl font-semibold text-[#1B1917] leading-tight">
+                    Mettre AZIZAGBASSA sur l’écran d’accueil
+                  </h3>
+                </div>
               </div>
               <button
                 type="button"
@@ -94,7 +101,7 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
                   </span>
                   <span className="inline-flex flex-wrap items-center gap-1">
                     Touchez l’icône <strong>Partager</strong>
-                    <Share className="w-4 h-4 text-[#164232] inline" aria-hidden="true" />
+                    <Share className="w-4 h-4 text-[#8F0C12] inline" aria-hidden="true" />
                     en bas de l’écran.
                   </span>
                 </li>
@@ -144,7 +151,7 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="w-full py-2.5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+              className="w-full py-2.5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
             >
               Compris
             </button>

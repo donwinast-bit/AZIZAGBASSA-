@@ -160,7 +160,7 @@ export function VoiceNotesSection({
             <button
               type="button"
               onClick={onOpenAdminVoices}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#164232] text-white text-xs sm:text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#8F0C12] text-white text-xs sm:text-sm font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer"
             >
               <Edit3 className="w-4 h-4" />
               <span>Gérer les vocaux</span>
@@ -180,10 +180,10 @@ export function VoiceNotesSection({
               role="tab"
               aria-selected={selectedCategory === 'all'}
               onClick={() => setSelectedCategory('all')}
-              className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#164232] text-white'
-                  : 'bg-[#EBE4D7] text-[#5C564E] hover:text-[#1B1917]'
+                  ? 'bg-[#8F0C12] text-white shadow-sm'
+                  : 'bg-[#EBE4D7] text-[#5C564E] hover:text-[#1B1917] hover:bg-[#E2DBD0]'
               }`}
             >
               Tous ({publishedVoices.length})
@@ -195,10 +195,10 @@ export function VoiceNotesSection({
                 role="tab"
                 aria-selected={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#164232] text-white'
-                    : 'bg-[#EBE4D7] text-[#5C564E] hover:text-[#1B1917]'
+                    ? 'bg-[#8F0C12] text-white shadow-sm'
+                    : 'bg-[#EBE4D7] text-[#5C564E] hover:text-[#1B1917] hover:bg-[#E2DBD0]'
                 }`}
               >
                 {CATEGORY_LABELS[cat]}
@@ -209,7 +209,7 @@ export function VoiceNotesSection({
 
         {/* Empty state */}
         {publishedVoices.length === 0 ? (
-          <div className="bg-white border border-[#E2DBD0] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="bg-white rounded-xl border border-[#E2DBD0] shadow-[0_10px_28px_-18px_rgba(107,8,13,0.16)] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 text-xs text-[#7C5826]">
                 <Volume2 className="w-4 h-4" aria-hidden="true" />
@@ -227,14 +227,14 @@ export function VoiceNotesSection({
               <button
                 type="button"
                 onClick={onOpenAdminVoices}
-                className="px-5 py-2.5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-5 py-2.5 rounded-md bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Ajouter un vocal
               </button>
             )}
           </div>
         ) : (
-          <div className="border-t border-[#E2DBD0] divide-y divide-[#E2DBD0] bg-white border-x border-b">
+          <div className="rounded-xl overflow-hidden border border-[#E2DBD0] shadow-[0_12px_32px_-20px_rgba(107,8,13,0.18)] divide-y divide-[#E2DBD0] bg-white">
             {visibleVoices.map((voice, idx) => {
               const isActive = activeId === voice.id;
               const isThisPlaying = isActive && isPlaying;
@@ -242,13 +242,18 @@ export function VoiceNotesSection({
               const safeUrl = isSafeHttpsUrl(voice.audioUrl);
 
               return (
-                <article key={voice.id} className="p-5 sm:p-7 space-y-4">
+                <article
+                  key={voice.id}
+                  className={`p-5 sm:p-7 space-y-4 transition-colors duration-200 ${
+                    isActive ? 'bg-[#FAF5EB]/65' : 'hover:bg-[#FBF9F5]'
+                  }`}
+                >
                   <div className="flex items-start gap-4 sm:gap-6">
                     <button
                       type="button"
                       onClick={() => void handleTogglePlay(voice)}
                       aria-label={isThisPlaying ? `Mettre en pause ${voice.title}` : `Écouter ${voice.title}`}
-                      className="w-12 h-12 shrink-0 flex items-center justify-center bg-[#164232] text-white hover:bg-[#0F2E23] transition-colors cursor-pointer"
+                      className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center bg-[#8F0C12] text-white hover:bg-[#6B080D] shadow-[0_6px_16px_-6px_rgba(143,12,18,0.55)] transition-all duration-200 hover:scale-105 cursor-pointer"
                     >
                       {isThisPlaying ? (
                         <Pause className="w-5 h-5" />
@@ -263,7 +268,7 @@ export function VoiceNotesSection({
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#164232] font-medium">
+                        <span className="text-[#8F0C12] font-medium">
                           {CATEGORY_LABELS[voice.category]}
                         </span>
                         {voice.speaker && (
@@ -317,7 +322,7 @@ export function VoiceNotesSection({
                         value={duration > 0 ? Math.min(currentTime, duration) : 0}
                         onChange={(e) => handleSeek(Number(e.target.value))}
                         aria-label="Position de lecture"
-                        className="flex-1 accent-[#164232] h-1.5 bg-[#E2DBD0] cursor-pointer"
+                        className="flex-1 accent-[#8F0C12] h-1.5 bg-[#E2DBD0] cursor-pointer"
                       />
                       <span className="text-xs text-[#5C564E] tabular-nums w-10 text-right shrink-0">
                         {duration > 0 ? formatSeconds(duration) : voice.durationLabel || '--:--'}
@@ -345,7 +350,7 @@ export function VoiceNotesSection({
                           href={voice.audioUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-medium text-[#164232] underline underline-offset-4 whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 font-medium text-[#8F0C12] underline underline-offset-4 whitespace-nowrap"
                         >
                           <span>Écouter via le lien</span>
                           <ExternalLink className="w-3.5 h-3.5" />

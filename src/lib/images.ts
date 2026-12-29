@@ -1,6 +1,7 @@
 import { ImageKey } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_sanctuary_1798077953980.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_crimson_sanctuary_1798572170783.jpg';
+export const APP_LOGO = '/pwa-512x512.png';
 
 export const TIP_IMAGES: Record<Exclude<ImageKey, 'none'>, string> = {
   purification: '/src/assets/images/tip_purification_1798077953590.jpg',

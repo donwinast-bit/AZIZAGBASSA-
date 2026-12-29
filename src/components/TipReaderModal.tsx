@@ -65,12 +65,12 @@ export function TipReaderModal({ tip, onClose }: TipReaderModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-screen sm:max-h-[90vh] overflow-y-auto bg-[#FBF9F5] border border-[#E2DBD0]"
+        className="relative w-full max-w-3xl max-h-screen sm:max-h-[90vh] overflow-y-auto bg-[#FBF9F5] sm:rounded-2xl border border-[#D6C296]/70 shadow-[0_24px_64px_-20px_rgba(27,25,23,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 sm:px-8 py-4 bg-[#FBF9F5]/95 backdrop-blur-sm border-b border-[#E2DBD0]">
           <div className="flex items-center gap-2 text-xs text-[#5C564E] min-w-0">
-            <span className="text-[#164232] font-medium whitespace-nowrap">
+            <span className="text-[#8F0C12] font-medium whitespace-nowrap">
               {CATEGORY_LABELS[tip.category]}
             </span>
             <span aria-hidden="true">·</span>
@@ -80,16 +80,16 @@ export function TipReaderModal({ tip, onClose }: TipReaderModalProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1B1917] border border-[#E2DBD0] bg-white hover:bg-[#F1EDE4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[#1B1917] border border-[#E2DBD0] bg-white hover:bg-[#FAF5EB] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#164232]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-[#8F0C12]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copiée' : 'Copier'}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Fermer la lecture"
-              className="p-2 text-[#5C564E] hover:text-[#1B1917] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
+              className="p-2 rounded-md text-[#5C564E] hover:text-[#1B1917] hover:bg-[#FAF0F0] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -116,7 +116,7 @@ export function TipReaderModal({ tip, onClose }: TipReaderModalProps) {
 
           {imgSrc && (
             <figure>
-              <div className="aspect-[16/9] w-full overflow-hidden border border-[#E2DBD0]">
+              <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#E2DBD0]">
                 <EditorialImage
                   src={imgSrc}
                   alt={tip.title}
@@ -176,10 +176,12 @@ export function TipReaderModal({ tip, onClose }: TipReaderModalProps) {
           )}
 
           {tip.closingQuote && (
-            <blockquote className="pt-8 pb-4 border-t border-b border-[#E2DBD0] text-center">
-              <p className="font-serif italic text-xl sm:text-2xl text-[#164232] leading-snug max-w-xl mx-auto">
+            <blockquote className="py-6 text-center space-y-5">
+              <div className="ornament-rule w-28 mx-auto" aria-hidden="true" />
+              <p className="font-serif italic text-xl sm:text-2xl text-[#6B080D] leading-snug max-w-xl mx-auto">
                 « {tip.closingQuote} »
               </p>
+              <div className="ornament-rule w-28 mx-auto" aria-hidden="true" />
             </blockquote>
           )}
         </article>

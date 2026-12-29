@@ -226,7 +226,7 @@ export function AdminVoicesTab({ user, canEdit, voices, notify }: AdminVoicesTab
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#164232] transition-colors';
+    'w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm text-[#1B1917] placeholder:text-[#8C8479] focus:outline-none focus:border-[#8F0C12] transition-colors';
   const labelClass = 'block text-xs font-medium text-[#5C564E] mb-1.5';
 
   return (
@@ -251,7 +251,7 @@ export function AdminVoicesTab({ user, canEdit, voices, notify }: AdminVoicesTab
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#164232] text-white text-xs font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#8F0C12] text-white text-xs font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>Enregistrer</span>
@@ -407,7 +407,7 @@ export function AdminVoicesTab({ user, canEdit, voices, notify }: AdminVoicesTab
             type="checkbox"
             checked={isPublished}
             onChange={(e) => setIsPublished(e.target.checked)}
-            className="accent-[#164232]"
+            className="accent-[#8F0C12]"
           />
           <span>Visible publiquement pour tous les membres</span>
         </label>
@@ -415,7 +415,7 @@ export function AdminVoicesTab({ user, canEdit, voices, notify }: AdminVoicesTab
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors disabled:opacity-60 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{editingId ? 'Mettre à jour le vocal' : 'Publier ce vocal'}</span>
@@ -478,7 +478,7 @@ export function AdminVoicesTab({ user, canEdit, voices, notify }: AdminVoicesTab
                         type="button"
                         onClick={() => startEdit(v)}
                         aria-label={`Modifier ${v.title}`}
-                        className="p-2 text-[#5C564E] hover:text-[#164232] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
+                        className="p-2 text-[#5C564E] hover:text-[#8F0C12] hover:bg-[#F1EDE4] transition-colors cursor-pointer"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>

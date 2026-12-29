@@ -15,7 +15,6 @@ export default defineConfig(() => {
         includeAssets: [
           'favicon.ico',
           'apple-touch-icon.png',
-          'icon.svg',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
@@ -27,8 +26,8 @@ export default defineConfig(() => {
           description:
             'Astuces spirituelles de tous les temps, numéros de contact et lien officiel du groupe AZIZAGBASSA.',
           lang: 'fr',
-          theme_color: '#164232',
-          background_color: '#FBF9F5',
+          theme_color: '#8F0C12',
+          background_color: '#8F0C12',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',

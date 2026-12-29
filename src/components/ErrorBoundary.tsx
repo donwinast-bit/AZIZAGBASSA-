@@ -40,7 +40,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 bg-[#164232] text-white text-sm font-medium hover:bg-[#0F2E23] transition-colors cursor-pointer"
+              className="px-5 py-2.5 bg-[#8F0C12] text-white text-sm font-medium hover:bg-[#6B080D] transition-colors cursor-pointer"
             >
               Recharger la page
             </button>
