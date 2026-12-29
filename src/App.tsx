@@ -20,6 +20,7 @@ import {
   OperationType,
   SpiritualTip,
   TipCategory,
+  VoiceNote,
 } from './types';
 import { DEFAULT_GROUP_SETTINGS, REFERENCE_TIPS } from './lib/defaultTips';
 import { HERO_IMAGE, TIP_IMAGES } from './lib/images';
@@ -38,8 +39,9 @@ import { TipReaderModal } from './components/TipReaderModal';
 import { AdminDrawer } from './components/AdminDrawer';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineBanner } from './components/OfflineBanner';
+import { VoiceNotesSection } from './components/VoiceNotesSection';
 
-type AdminTab = 'link' | 'contacts' | 'tips' | 'team';
+type AdminTab = 'link' | 'contacts' | 'tips' | 'voices' | 'team';
 
 export default function App() {
   // Auth & RBAC state
@@ -52,6 +54,7 @@ export default function App() {
   const [settingsExists, setSettingsExists] = useState(false);
   const [contacts, setContacts] = useState<GroupContact[]>([]);
   const [dbTips, setDbTips] = useState<SpiritualTip[]>([]);
+  const [voices, setVoices] = useState<VoiceNote[]>([]);
 
   // UI state
   const [activeCategory, setActiveCategory] = useState<'all' | TipCategory>('all');
@@ -209,6 +212,35 @@ export default function App() {
     return unsubscribe;
   }, [authReady, canEdit]);
 
+  // 5. Subscribe to voice notes (public sees published only; editors see all)
+  useEffect(() => {
+    if (!authReady) return;
+    const path = 'voices';
+    const voicesQuery = canEdit
+      ? query(collection(db, path), limit(40))
+      : query(collection(db, path), where('isPublished', '==', true), limit(40));
+
+    const unsubscribe = onSnapshot(
+      voicesQuery,
+      (snap) => {
+        const list = snap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<VoiceNote, 'id'>),
+        }));
+        list.sort((a, b) => {
+          const timeA = a.createdAt?.toMillis?.() ?? 0;
+          const timeB = b.createdAt?.toMillis?.() ?? 0;
+          return timeB - timeA;
+        });
+        setVoices(list);
+      },
+      (error) => {
+        handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+    return unsubscribe;
+  }, [authReady, canEdit]);
+
   const publishedContacts = useMemo(
     () => contacts.filter((c) => c.isPublished),
     [contacts]
@@ -291,16 +323,16 @@ export default function App() {
               Astuces
             </a>
             <a
+              href="#vocaux"
+              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Vocaux
+            </a>
+            <a
               href="#contacts"
               className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Contacts
-            </a>
-            <a
-              href="#groupe"
-              className="hover:text-[#1B1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              Le Groupe
             </a>
             <button
               type="button"
@@ -789,6 +821,13 @@ export default function App() {
           </div>
         </section>
 
+        {/* Section: Notes Vocales & Messages Audio */}
+        <VoiceNotesSection
+          voices={voices}
+          canEdit={canEdit}
+          onOpenAdminVoices={() => openAdmin('voices')}
+        />
+
         {/* Section: Contacts Officiels & Lien du Groupe */}
         <section id="contacts" className="py-16 sm:py-24">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -1036,6 +1075,9 @@ export default function App() {
             <a href="#astuces" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
               Astuces
             </a>
+            <a href="#vocaux" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
+              Vocaux
+            </a>
             <a href="#contacts" className="hover:text-[#1B1917] transition-colors whitespace-nowrap">
               Contacts
             </a>
@@ -1067,6 +1109,7 @@ export default function App() {
         settingsExists={settingsExists}
         contacts={contacts}
         tips={dbTips}
+        voices={voices}
       />
 
       {/* Offline Connectivity Indicator */}

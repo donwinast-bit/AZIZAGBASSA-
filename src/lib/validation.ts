@@ -26,10 +26,16 @@ export const LIMITS = {
   editorEmail: { min: 5, max: 120 },
   editorDisplayName: { min: 2, max: 80 },
   editorRoleLabel: { min: 0, max: 60 },
+  voiceTitle: { min: 3, max: 120 },
+  voiceSpeaker: { min: 0, max: 80 },
+  voiceDescription: { min: 0, max: 400 },
+  voiceAudioUrl: { min: 8, max: 600 },
+  voiceDurationLabel: { min: 0, max: 20 },
 } as const;
 
 export const PATTERNS = {
   httpsUrl: /^(https:\/\/[^\s]+)?$/,
+  httpsRequired: /^https:\/\/[^\s]+$/,
   phone: /^[+0-9 ()\-\.]+$/,
   email: /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/,
   docId: /^[a-zA-Z0-9_\-]+$/,
@@ -72,6 +78,47 @@ export function isSafeHttpsUrl(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function resolvePlayableAudioUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!isSafeHttpsUrl(trimmed)) return '';
+  try {
+    const u = new URL(trimmed);
+    // Google Drive sharing link -> direct media stream
+    const driveMatch = u.pathname.match(/\/file\/d\/([^/]+)/);
+    if (u.hostname.includes('drive.google.com') && driveMatch?.[1]) {
+      return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+    }
+    if (u.hostname.includes('drive.google.com') && u.searchParams.get('id')) {
+      return `https://drive.google.com/uc?export=download&id=${u.searchParams.get('id')}`;
+    }
+    // Dropbox share link -> raw stream
+    if (u.hostname.includes('dropbox.com')) {
+      u.searchParams.set('raw', '1');
+      u.searchParams.delete('dl');
+      return u.toString();
+    }
+    // Vocaroo short link -> direct mp3 stream
+    const vocarooMatch = u.pathname.match(/^\/([a-zA-Z0-9]+)$/);
+    if (
+      (u.hostname === 'voca.ro' || u.hostname === 'vocaroo.com' || u.hostname === 'www.vocaroo.com') &&
+      vocarooMatch?.[1]
+    ) {
+      return `https://media1.vocaroo.com/mp3/${vocarooMatch[1]}`;
+    }
+    return trimmed;
+  } catch {
+    return trimmed;
+  }
+}
+
+export function formatSeconds(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const total = Math.floor(sec);
+  const mins = Math.floor(total / 60);
+  const rem = total % 60;
+  return `${mins}:${String(rem).padStart(2, '0')}`;
 }
 
 export function toTelHref(phone: string): string {

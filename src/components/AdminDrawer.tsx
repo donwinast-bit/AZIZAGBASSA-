@@ -25,6 +25,7 @@ import {
   X,
   BookOpen,
   Download,
+  Mic,
 } from 'lucide-react';
 import { auth, db, googleProvider, handleFirestoreError } from '../lib/firebase';
 import {
@@ -36,6 +37,7 @@ import {
   OperationType,
   SpiritualTip,
   TipCategory,
+  VoiceNote,
 } from '../types';
 import {
   CATEGORY_LABELS,
@@ -50,8 +52,9 @@ import {
   slugifyId,
 } from '../lib/validation';
 import { REFERENCE_TIPS } from '../lib/defaultTips';
+import { AdminVoicesTab } from './AdminVoicesTab';
 
-type AdminTab = 'link' | 'contacts' | 'tips' | 'team';
+type AdminTab = 'link' | 'contacts' | 'tips' | 'voices' | 'team';
 
 interface AdminDrawerProps {
   open: boolean;
@@ -63,6 +66,7 @@ interface AdminDrawerProps {
   settingsExists: boolean;
   contacts: GroupContact[];
   tips: SpiritualTip[];
+  voices: VoiceNote[];
 }
 
 export function AdminDrawer({
@@ -75,6 +79,7 @@ export function AdminDrawer({
   settingsExists,
   contacts,
   tips,
+  voices,
 }: AdminDrawerProps) {
   const [tab, setTab] = useState<AdminTab>(initialTab);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -754,6 +759,21 @@ export function AdminDrawer({
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Astuces ({tips.length})</span>
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('voices');
+                  setFeedback(null);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  tab === 'voices'
+                    ? 'border-[#164232] text-[#164232]'
+                    : 'border-transparent text-[#5C564E] hover:text-[#1B1917]'
+                }`}
+              >
+                <Mic className="w-3.5 h-3.5" />
+                <span>Vocaux ({voices.length})</span>
+              </button>
               {isOwner && (
                 <button
                   type="button"
@@ -1427,6 +1447,16 @@ export function AdminDrawer({
                     )}
                   </div>
                 </div>
+              )}
+
+              {/* TAB: VOICE NOTES */}
+              {tab === 'voices' && (
+                <AdminVoicesTab
+                  user={user}
+                  canEdit={canEdit}
+                  voices={voices}
+                  notify={notify}
+                />
               )}
 
               {/* TAB: AUTHORIZED EDITORS (OWNER ONLY) */}

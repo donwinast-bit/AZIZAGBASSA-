@@ -67,6 +67,20 @@ export interface AuthorizedEditor {
   updatedAt?: Timestamp | null;
 }
 
+export interface VoiceNote {
+  id: string;
+  title: string;
+  speaker: string;
+  category: TipCategory;
+  description: string;
+  audioUrl: string;
+  durationLabel: string;
+  isPublished: boolean;
+  ownerId: string;
+  createdAt?: Timestamp | null;
+  updatedAt?: Timestamp | null;
+}
+
 export enum OperationType {
   CREATE = 'create',
   UPDATE = 'update',

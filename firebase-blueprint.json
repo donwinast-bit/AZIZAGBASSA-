@@ -259,6 +259,72 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "VoiceNote": {
+      "title": "VoiceNote",
+      "description": "Audio voice message metadata linking to an HTTPS audio file (Google Drive, Vocaroo, Dropbox, direct MP3/M4A/OGG).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["protection", "paix", "prosperite", "purification", "rituels", "sagesse"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "audioUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 600,
+          "pattern": "^https://[^\\s]+$"
+        },
+        "durationLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "speaker",
+        "category",
+        "description",
+        "audioUrl",
+        "durationLabel",
+        "isPublished",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -279,6 +345,12 @@
         "$ref": "#/entities/SpiritualTip"
       },
       "description": "Archive of timeless spiritual tips managed by owner and chosen editors."
+    },
+    "/voices/{voiceId}": {
+      "schema": {
+        "$ref": "#/entities/VoiceNote"
+      },
+      "description": "Audio voice messages published by owner and chosen editors using compact HTTPS links."
     },
     "/authorizedEditors/{editorKey}": {
       "schema": {

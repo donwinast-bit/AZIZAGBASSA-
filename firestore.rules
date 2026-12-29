@@ -130,6 +130,21 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Validation blueprint: VoiceNote
+    function isValidVoiceNote(data) {
+      return isValidString(data.title, 3, 120)
+        && isValidString(data.speaker, 0, 80)
+        && data.category in ['protection', 'paix', 'prosperite', 'purification', 'rituels', 'sagesse']
+        && isValidString(data.description, 0, 400)
+        && isValidString(data.audioUrl, 8, 600)
+        && data.audioUrl.matches('^https://[^\\s]+$')
+        && isValidString(data.durationLabel, 0, 20)
+        && data.isPublished is bool
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // Chosen editors allowlist (PII isolated: owner manages, user can only read own doc)
     match /authorizedEditors/{editorKey} {
       allow get: if hasVerifiedEmail()
@@ -264,6 +279,41 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && canEdit();
       allow delete: if isSignedIn() && isValidId(tipId) && canEdit();
+    }
+
+    // Audio voice notes (HTTPS links only, compact metadata, owner/editor write)
+    match /voices/{voiceId} {
+      allow get: if isValidId(voiceId) && (existing().isPublished == true || canEdit());
+      allow list: if existing().isPublished == true || canEdit();
+      allow create: if isSignedIn()
+        && isValidId(voiceId)
+        && incoming().keys().hasAll([
+          'title', 'speaker', 'category', 'description',
+          'audioUrl', 'durationLabel', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'title', 'speaker', 'category', 'description',
+          'audioUrl', 'durationLabel', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && isValidVoiceNote(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && canEdit();
+      allow update: if isSignedIn()
+        && isValidId(voiceId)
+        && isValidVoiceNote(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'speaker', 'category', 'description',
+          'audioUrl', 'durationLabel', 'isPublished', 'updatedAt'
+        ])
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && canEdit();
+      allow delete: if isSignedIn() && isValidId(voiceId) && canEdit();
     }
   }
 }
